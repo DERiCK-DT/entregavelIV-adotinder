@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        Int               @id @default(autoincrement())
+  username      String            @unique
+  password  String
+  role      String             @default("ADOPTER")
+  pets      Pet[]
+  interests AdoptionInterest[]
+  createdAt DateTime           @default(now())
+}
+
+model Pet {
+  id          Int               @id @default(autoincrement())
+  name        String
+  species     String
+  ageMonths   Int
+  description String
+  available   Boolean            @default(true)
+  ownerId     Int
+  owner       User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  interests   AdoptionInterest[]
+  createdAt   DateTime           @default(now())
+}
+
+model AdoptionInterest {
+  id        Int               @id @default(autoincrement())
+  status    String            @default("PENDING")
+  userId    Int
+  petId     Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pet       Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, petId])
+}
