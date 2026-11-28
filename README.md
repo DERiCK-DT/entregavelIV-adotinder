@@ -1,7 +1,7 @@
 ```bash
 git clone https://github.com/DERiCK-DT/entregavelIV-adotinder.git
 
-cd adotinder
+cd entregavelIV-adotinder
 
 npm install
 ```
