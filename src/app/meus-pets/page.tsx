@@ -1,96 +1,121 @@
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Navbar } from "@/components/Navbar";
 import { getSession } from "@/app/auth";
+import { Navbar } from "@/components/Navbar";
+import { PetRegistrationForm } from "@/components/PetRegistrationForm";
+import { AdoPetSticker } from "@/components/AdoPetSticker";
 import { getMyPets } from "./pet-crud";
 
 export default async function MeusPetsPage() {
   const session = await getSession();
-  const user = session?.user as { userId: number; username: string } | undefined;
+  const user = session?.user as
+    | { userId: number; username: string }
+    | undefined;
 
-  if (!user) {
-    redirect("/login");
-  }
+  if (!user?.userId) redirect("/login");
 
   const pets = await getMyPets();
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100">
+    <div className="min-h-screen bg-brand-background text-brand-text">
       <Navbar username={user.username} />
 
-      <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <h1 className="text-2xl font-bold text-stone-100">Meus Pets</h1>
-            <p className="text-sm text-stone-400">
-              Gerencie os animais que você cadastrou para adoção.
-            </p>
-          </div>
+      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+        <header>
+          <h1 className="text-2xl font-bold">Meus Pets</h1>
+          <p className="mt-1 text-sm text-brand-secondary">
+            Gerencie os animais que você cadastrou para adoção.
+          </p>
+        </header>
 
-          <Link
-            href="/meus-pets/novo"
-            className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-rose-500 text-white font-medium hover:bg-rose-600 transition"
-          >
-            + Novo Pet
-          </Link>
-        </div>
+        <PetRegistrationForm />
 
         {pets.length === 0 ? (
-          <div className="bg-stone-900 rounded-xl border border-stone-800 p-10 text-center">
-            <p className="text-stone-400 mb-4">
-              Você ainda não cadastrou nenhum pet para adoção.
-            </p>
-            <Link
-              href="/meus-pets/novo"
-              className="inline-block px-4 py-2 rounded-lg bg-rose-500 text-white font-medium hover:bg-rose-600 transition"
-            >
-              Cadastrar primeiro pet
-            </Link>
+          <div className="rounded-brand-card border border-brand-primary-light bg-brand-surface p-8 text-center text-brand-secondary shadow-sm">
+            Você ainda não cadastrou nenhum pet para adoção.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {pets.map((pet) => (
-              <div
-                key={pet.id}
-                className="bg-stone-900 rounded-xl border border-stone-800 p-5 flex flex-col justify-between gap-4"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h2 className="text-lg font-semibold text-stone-100">
-                      {pet.name}
-                    </h2>
-                    <span
-                      className={`text-xs font-medium px-2.5 py-1 rounded-full ${
-                        pet.available
-                          ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
-                          : "bg-stone-800 text-stone-400 border border-stone-700"
-                      }`}
-                    >
-                      {pet.available ? "Disponível" : "Adotado"}
-                    </span>
+          <section
+            aria-label="Pets cadastrados"
+            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {pets.map((pet) => {
+              const hasPendingMatch = pet.interests.length > 0;
+              const statusLabel = !pet.available
+                ? "Adotado"
+                : hasPendingMatch
+                  ? "Deu Match!"
+                  : "Disponível para adoção";
+              const statusColor = !pet.available
+                ? "bg-brand-secondary/10 text-brand-secondary"
+                : hasPendingMatch
+                  ? "bg-brand-error/10 text-brand-error"
+                  : "bg-brand-success/10 text-brand-success";
+
+              return (
+                <article
+                  key={pet.id}
+                  className="overflow-hidden rounded-brand-card border border-brand-primary-light bg-brand-surface shadow-sm"
+                >
+                  <div className="relative aspect-[4/3] bg-brand-pink-light">
+                    {pet.photoUrl ? (
+                      <Image
+                        src={pet.photoUrl}
+                        alt={`Foto de ${pet.name}`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div
+                        className="flex h-full items-center justify-center text-6xl"
+                        aria-label="Foto não cadastrada"
+                      >
+                        <AdoPetSticker kind="paw" className="h-12 w-12 text-brand-secondary" />
+                      </div>
+                    )}
                   </div>
 
-                  <p className="text-xs font-medium text-rose-400 mb-2">
-                    {pet.species} • {pet.ageMonths}{" "}
-                    {pet.ageMonths === 1 ? "mês" : "meses"}
-                  </p>
+                  <div className="space-y-3 p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h2 className="text-xl font-bold">{pet.name}</h2>
+                        <p className="text-sm text-brand-secondary">
+                          {pet.species} · {pet.ageMonths} {pet.ageMonths === 1 ? "mês" : "meses"}
+                        </p>
+                      </div>
+                      <span
+                        className={`rounded-full px-3 py-1 text-right text-xs font-semibold ${statusColor}`}
+                      >
+                        {statusLabel}
+                      </span>
+                    </div>
 
-                  <p className="text-sm text-stone-300 line-clamp-3">
-                    {pet.description}
-                  </p>
-                </div>
+                    <p className="text-sm text-brand-secondary">
+                      Sexo: {pet.gender === "MALE"
+                        ? "Macho"
+                        : pet.gender === "FEMALE"
+                          ? "Fêmea"
+                          : "Não informado"}
+                    </p>
+                    <p className="line-clamp-3 text-sm leading-6 text-brand-secondary">
+                      {pet.description}
+                    </p>
 
-                <div className="pt-3 border-t border-stone-800 flex justify-end">
-                  <Link
-                    href={`/meus-pets/editar/${pet.id}`}
-                    className="text-sm font-medium text-rose-400 hover:text-rose-300 transition"
-                  >
-                    Editar / Excluir →
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+                    <div className="flex justify-end border-t border-brand-primary-light pt-3">
+                      <Link
+                        href={`/meus-pets/editar/${pet.id}`}
+                        className="text-sm font-semibold text-brand-primary hover:text-brand-primary-hover"
+                      >
+                        Editar / Excluir →
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </section>
         )}
       </main>
     </div>

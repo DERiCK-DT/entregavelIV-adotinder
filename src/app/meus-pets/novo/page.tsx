@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createPet } from "../pet-crud";
+import { Navbar } from "@/components/Navbar";
 
 export default function NovoPetPage() {
   const router = useRouter();
@@ -40,7 +41,9 @@ export default function NovoPetPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 py-8 px-4">
+    <div className="min-h-screen bg-stone-950 text-stone-100">
+      <Navbar />
+      <main className="py-8 px-4">
       <div className="max-w-xl mx-auto">
         <div className="mb-6">
           <Link
@@ -144,6 +147,7 @@ export default function NovoPetPage() {
           </div>
         </form>
       </div>
+      </main>
     </div>
   );
 }

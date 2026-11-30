@@ -53,6 +53,7 @@ export async function sendMatch(petId: number) {
 
   revalidatePath("/interesses");
   revalidatePath("/pets");
+  revalidatePath("/meus-pets");
 
   return { success: true };
 }
