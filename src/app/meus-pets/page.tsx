@@ -1,111 +1,96 @@
-import Image from "next/image";
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getSession } from "@/app/auth";
 import { Navbar } from "@/components/Navbar";
-import { PetRegistrationForm } from "@/components/PetRegistrationForm";
-import { prisma } from "@/lib/prisma";
-
-export const instant = false;
-
-function formatAge(ageMonths: number) {
-  if (ageMonths < 1) return "Menos de 1 mês";
-  if (ageMonths < 12) return `${ageMonths} ${ageMonths === 1 ? "mês" : "meses"}`;
-
-  const years = Math.floor(ageMonths / 12);
-  const months = ageMonths % 12;
-  const yearLabel = years === 1 ? "ano" : "anos";
-
-  return months > 0
-    ? `${years} ${yearLabel} e ${months} ${months === 1 ? "mês" : "meses"}`
-    : `${years} ${yearLabel}`;
-}
+import { getSession } from "@/app/auth";
+import { getMyPets } from "./pet-crud";
 
 export default async function MeusPetsPage() {
   const session = await getSession();
-  const user = session?.user as
-    | { userId: number; username: string }
-    | undefined;
+  const user = session?.user as { userId: number; username: string } | undefined;
 
-  if (!user?.userId) redirect("/login");
+  if (!user) {
+    redirect("/login");
+  }
 
-  const account = await prisma.user.findUnique({
-    where: { id: user.userId },
-    select: { username: true },
-  });
-
-  if (!account) redirect("/login");
-
-  const pets = await prisma.pet.findMany({
-    where: { ownerId: user.userId },
-    orderBy: { createdAt: "desc" },
-  });
+  const pets = await getMyPets();
 
   return (
-    <div className="min-h-screen bg-brand-background text-brand-text">
-      <Navbar username={account.username} />
+    <div className="min-h-screen bg-stone-950 text-stone-100">
+      <Navbar username={user.username} />
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
-        <header>
-          <h1 className="text-2xl font-bold">Meus Pets para Adoção</h1>
-          <p className="mt-1 text-sm text-brand-secondary">
-            Cadastre e acompanhe os animais que você colocou para adoção.
-          </p>
-        </header>
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 className="text-2xl font-bold text-stone-100">Meus Pets</h1>
+            <p className="text-sm text-stone-400">
+              Gerencie os animais que você cadastrou para adoção.
+            </p>
+          </div>
 
-        <PetRegistrationForm />
+          <Link
+            href="/meus-pets/novo"
+            className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-rose-500 text-white font-medium hover:bg-rose-600 transition"
+          >
+            + Novo Pet
+          </Link>
+        </div>
 
         {pets.length === 0 ? (
-          <div className="rounded-brand-card border border-brand-primary-light bg-brand-surface p-8 text-center text-brand-secondary shadow-sm">
-            Você ainda não cadastrou nenhum pet.
+          <div className="bg-stone-900 rounded-xl border border-stone-800 p-10 text-center">
+            <p className="text-stone-400 mb-4">
+              Você ainda não cadastrou nenhum pet para adoção.
+            </p>
+            <Link
+              href="/meus-pets/novo"
+              className="inline-block px-4 py-2 rounded-lg bg-rose-500 text-white font-medium hover:bg-rose-600 transition"
+            >
+              Cadastrar primeiro pet
+            </Link>
           </div>
         ) : (
-          <section aria-label="Pets cadastrados" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {pets.map((pet) => (
-              <article
+              <div
                 key={pet.id}
-                className="overflow-hidden rounded-brand-card border border-brand-primary-light bg-brand-surface shadow-sm"
+                className="bg-stone-900 rounded-xl border border-stone-800 p-5 flex flex-col justify-between gap-4"
               >
-                <div className="relative aspect-[4/3] bg-brand-pink-light">
-                  {pet.photoUrl ? (
-                    <Image
-                      src={pet.photoUrl}
-                      alt={`Foto de ${pet.name}`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-6xl" aria-label="Foto não cadastrada">
-                      🐾
-                    </div>
-                  )}
-                </div>
-                <div className="space-y-2 p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h2 className="text-xl font-bold">{pet.name}</h2>
-                      <p className="text-sm text-brand-secondary">
-                        {pet.species} · {formatAge(pet.ageMonths)}
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-brand-pink-light px-3 py-1 text-xs font-semibold text-brand-primary-hover">
-                      {pet.gender === "MALE"
-                        ? "Macho"
-                        : pet.gender === "FEMALE"
-                          ? "Fêmea"
-                          : "Sexo não informado"}
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <h2 className="text-lg font-semibold text-stone-100">
+                      {pet.name}
+                    </h2>
+                    <span
+                      className={`text-xs font-medium px-2.5 py-1 rounded-full ${
+                        pet.available
+                          ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                          : "bg-stone-800 text-stone-400 border border-stone-700"
+                      }`}
+                    >
+                      {pet.available ? "Disponível" : "Adotado"}
                     </span>
                   </div>
-                  <p className="line-clamp-3 text-sm leading-6 text-brand-secondary">
+
+                  <p className="text-xs font-medium text-rose-400 mb-2">
+                    {pet.species} • {pet.ageMonths}{" "}
+                    {pet.ageMonths === 1 ? "mês" : "meses"}
+                  </p>
+
+                  <p className="text-sm text-stone-300 line-clamp-3">
                     {pet.description}
                   </p>
-                  <p className="text-xs font-semibold text-brand-success">
-                    {pet.available ? "Disponível para adoção" : "Indisponível"}
-                  </p>
                 </div>
-              </article>
+
+                <div className="pt-3 border-t border-stone-800 flex justify-end">
+                  <Link
+                    href={`/meus-pets/editar/${pet.id}`}
+                    className="text-sm font-medium text-rose-400 hover:text-rose-300 transition"
+                  >
+                    Editar / Excluir →
+                  </Link>
+                </div>
+              </div>
             ))}
-          </section>
+          </div>
         )}
       </main>
     </div>
