@@ -112,6 +112,17 @@ textarea {
   }
 }
 
+@keyframes ado-pet-presentation {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 10px, 0) rotate(-4deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-2deg) scale(1);
+  }
+}
+
 .ado-pet-float {
   animation: ado-pet-float 5s ease-in-out infinite;
 }
@@ -124,10 +135,15 @@ textarea {
   animation: ado-card-enter 320ms ease-out both;
 }
 
+.ado-pet-presentation {
+  animation: ado-pet-presentation 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ado-pet-float,
   .ado-pet-float-delayed,
-  .ado-card-enter {
+  .ado-card-enter,
+  .ado-pet-presentation {
     animation: none;
   }
 }

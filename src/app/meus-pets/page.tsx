@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/app/auth";
 import { Navbar } from "@/components/Navbar";
 import { PetRegistrationForm } from "@/components/PetRegistrationForm";
+import { AdoPetSticker } from "@/components/AdoPetSticker";
 import { getMyPets } from "./pet-crud";
 
 export default async function MeusPetsPage() {
@@ -71,7 +72,7 @@ export default async function MeusPetsPage() {
                         className="flex h-full items-center justify-center text-6xl"
                         aria-label="Foto não cadastrada"
                       >
-                        🐾
+                        <AdoPetSticker kind="paw" className="h-12 w-12 text-brand-secondary" />
                       </div>
                     )}
                   </div>

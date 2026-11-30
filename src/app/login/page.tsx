@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createUser, login } from "../auth";
 
@@ -45,8 +46,17 @@ export default function LoginPage() {
     <div className="min-h-screen bg-brand-background text-brand-text flex items-center justify-center p-4">
       <div className="w-full max-w-sm bg-brand-surface p-7 rounded-brand-card border border-brand-primary-light shadow-lg">
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-pink-light text-brand-primary text-xl mb-3">
-            🐾
+          <div className="inline-flex items-center justify-center h-16 w-16 mb-3">
+            <span className="relative inline-block h-14 w-14 overflow-hidden">
+              <Image
+                src="/simbAdoPet.png"
+                alt=""
+                width={140}
+                height={93}
+                unoptimized
+                className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2"
+              />
+            </span>
           </div>
           <h1 className="text-2xl font-extrabold text-brand-primary">AdoPet</h1>
           <p className="text-sm text-brand-secondary mt-1">
