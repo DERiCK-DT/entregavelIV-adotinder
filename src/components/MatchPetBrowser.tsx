@@ -2,6 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { sendMatch } from "@/app/interesses/actions";
+import { BotaoPassar } from "@/components/BotaoPassar";
+import { BotaoCurtir } from "@/components/BotaoCurtir";
 
 type PetForMatch = {
   id: number;
@@ -13,7 +15,8 @@ type PetForMatch = {
 
 function getAge(ageMonths: number) {
   if (ageMonths < 1) return "Menos de 1 mês";
-  if (ageMonths < 12) return `${ageMonths} ${ageMonths === 1 ? "mês" : "meses"}`;
+  if (ageMonths < 12)
+    return `${ageMonths} ${ageMonths === 1 ? "mês" : "meses"}`;
 
   const years = Math.floor(ageMonths / 12);
   const months = ageMonths % 12;
@@ -63,7 +66,9 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
       }
 
       setMatchedCount((count) => count + 1);
-      setRemainingPets((current) => current.filter((pet) => pet.id !== selectedPet.id));
+      setRemainingPets((current) =>
+        current.filter((pet) => pet.id !== selectedPet.id),
+      );
       setFeedback(`Seu interesse por ${selectedPet.name} foi enviado!`);
     });
   }
@@ -84,16 +89,20 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
           Um match pode mudar duas vidas
         </h1>
         <p className="mt-3 text-brand-secondary">
-          Conheça os pets disponíveis e demonstre interesse em adotar com carinho e responsabilidade.
+          Conheça os pets disponíveis e demonstre interesse em adotar com
+          carinho e responsabilidade.
         </p>
       </header>
 
       {!started ? (
         <section className="mx-auto max-w-xl rounded-brand-card border border-brand-primary-light bg-brand-surface p-6 text-center shadow-sm sm:p-10">
-          <div className="mb-4 text-6xl" aria-hidden="true">🐾</div>
+          <div className="mb-4 text-6xl" aria-hidden="true">
+            🐾
+          </div>
           <h2 className="text-xl font-bold">Pronto para conhecer os pets?</h2>
           <p className="mt-2 text-sm text-brand-secondary">
-            Veja um animal por vez. Você pode demonstrar interesse ou passar para o próximo.
+            Veja um animal por vez. Você pode demonstrar interesse ou passar
+            para o próximo.
           </p>
           <button
             type="button"
@@ -137,13 +146,20 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
                 </span>
               </div>
 
-              <h2 className="mt-4 text-3xl font-extrabold">{currentPet.name}</h2>
-              <h3 className="mt-5 text-sm font-bold text-brand-primary">Sobre {currentPet.name}</h3>
+              <h2 className="mt-4 text-3xl font-extrabold">
+                {currentPet.name}
+              </h2>
+              <h3 className="mt-5 text-sm font-bold text-brand-primary">
+                Sobre {currentPet.name}
+              </h3>
               <p className="mt-2 whitespace-pre-line leading-7 text-brand-secondary">
                 {currentPet.description}
               </p>
 
-              <p aria-live="polite" className="mt-4 min-h-5 text-sm text-brand-secondary">
+              <p
+                aria-live="polite"
+                className="mt-4 min-h-5 text-sm text-brand-secondary"
+              >
                 {feedback}
               </p>
 
@@ -173,8 +189,12 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
         </section>
       ) : (
         <section className="mx-auto max-w-xl rounded-brand-card border border-brand-primary-light bg-brand-surface p-8 text-center shadow-sm">
-          <div className="mb-3 text-5xl" aria-hidden="true">💗</div>
-          <h2 className="text-2xl font-bold">Você viu todos os pets por enquanto</h2>
+          <div className="mb-3 text-5xl" aria-hidden="true">
+            💗
+          </div>
+          <h2 className="text-2xl font-bold">
+            Você viu todos os pets por enquanto
+          </h2>
           <p className="mt-2 text-brand-secondary">
             {matchedCount > 0
               ? `Você enviou ${matchedCount} pedido${matchedCount === 1 ? "" : "s"} de interesse. Os responsáveis poderão responder em Interesses.`
