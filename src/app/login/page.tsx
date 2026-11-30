@@ -42,14 +42,14 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm bg-stone-900 p-7 rounded-xl border border-stone-800 shadow-lg">
+    <div className="min-h-screen bg-brand-background text-brand-text flex items-center justify-center p-4">
+      <div className="w-full max-w-sm bg-brand-surface p-7 rounded-brand-card border border-brand-primary-light shadow-lg">
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/15 text-rose-400 text-xl mb-3">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-pink-light text-brand-primary text-xl mb-3">
             🐾
           </div>
-          <h1 className="text-2xl font-bold text-rose-400">Adotinder</h1>
-          <p className="text-sm text-stone-400 mt-1">
+          <h1 className="text-2xl font-extrabold text-brand-primary">AdoPet</h1>
+          <p className="text-sm text-brand-secondary mt-1">
             {modoCadastro
               ? "Crie sua conta para encontrar um novo amigo"
               : "Entre para conhecer pets esperando um lar"}
@@ -58,7 +58,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-stone-300 mb-1">
+            <label className="block text-sm font-medium text-brand-text mb-1">
               Usuário
             </label>
             <input
@@ -67,12 +67,12 @@ export default function LoginPage() {
               onChange={(e) => setUsername(e.target.value)}
               placeholder="4 a 10 caracteres"
               required
-              className="w-full px-3 py-2 bg-stone-950 border border-stone-700 rounded-lg text-stone-100 placeholder-stone-500 focus:outline-none focus:border-rose-400"
+              className="w-full px-3 py-2 bg-brand-background border border-brand-pink-soft rounded-brand-input text-brand-text placeholder-brand-secondary focus:outline-none focus:border-brand-primary"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-stone-300 mb-1">
+            <label className="block text-sm font-medium text-brand-text mb-1">
               Senha
             </label>
             <input
@@ -81,7 +81,7 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Mínimo 6 caracteres"
               required
-              className="w-full px-3 py-2 bg-stone-950 border border-stone-700 rounded-lg text-stone-100 placeholder-stone-500 focus:outline-none focus:border-rose-400"
+              className="w-full px-3 py-2 bg-brand-background border border-brand-pink-soft rounded-brand-input text-brand-text placeholder-brand-secondary focus:outline-none focus:border-brand-primary"
             />
           </div>
 
@@ -89,8 +89,8 @@ export default function LoginPage() {
             <p
               className={`text-sm p-2.5 rounded-lg border ${
                 sucesso
-                  ? "bg-emerald-950/60 border-emerald-800 text-emerald-300"
-                  : "bg-rose-950/60 border-rose-800 text-rose-300"
+                  ? "bg-brand-success/10 border-brand-success/30 text-brand-success"
+                  : "bg-brand-error/10 border-brand-error/30 text-brand-error"
               }`}
             >
               {mensagem}
@@ -100,7 +100,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={carregando}
-            className="w-full bg-rose-500 hover:bg-rose-600 text-white font-medium py-2.5 rounded-lg transition cursor-pointer disabled:opacity-50"
+            className="w-full bg-brand-primary hover:bg-brand-primary-hover text-white font-semibold py-2.5 rounded-brand-button transition cursor-pointer disabled:opacity-50"
           >
             {carregando
               ? "Carregando..."
@@ -110,14 +110,14 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-5 pt-4 border-t border-stone-800 text-center">
+        <div className="mt-5 pt-4 border-t border-brand-primary-light text-center">
           <button
             type="button"
             onClick={() => {
               setModoCadastro(!modoCadastro);
               setMensagem("");
             }}
-            className="text-sm text-stone-400 hover:text-rose-400 transition cursor-pointer"
+            className="text-sm text-brand-secondary hover:text-brand-primary-hover transition cursor-pointer"
           >
             {modoCadastro
               ? "Já tem uma conta? Faça login"

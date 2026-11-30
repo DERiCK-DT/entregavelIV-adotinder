@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --color-primary: #B96F89;
+  --color-primary-hover: #A45D77;
+  --color-primary-light: #F7DDE5;
+
+  /* Pink variations */
+  --color-pink-soft: #EAB6C7;
+  --color-pink-light: #FCECF1;
+
+  /* Blue accent */
+  --color-blue: #A9CDE2;
+  --color-blue-light: #DCEBF4;
+
+  /* Background */
+  --color-background: #FAF6F3;
+  --color-surface: #FFFFFF;
+
+  /* Text */
+  --color-text: #55414A;
+  --color-text-secondary: #806B74;
+
+  /* Feedback */
+  --color-success: #648B70;
+  --color-warning: #B58A43;
+  --color-error: #B85D68;
+
+  /* Typography */
+  --font-heading: var(--font-nunito), sans-serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+
+  /* Radius */
+  --radius-card: 20px;
+  --radius-button: 12px;
+  --radius-input: 12px;
 }
 
+/* Tailwind aliases: use classes such as bg-brand-primary and text-brand-secondary. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-primary: var(--color-primary);
+  --color-brand-primary-hover: var(--color-primary-hover);
+  --color-brand-primary-light: var(--color-primary-light);
+  --color-brand-pink-soft: var(--color-pink-soft);
+  --color-brand-pink-light: var(--color-pink-light);
+  --color-brand-blue: var(--color-blue);
+  --color-brand-blue-light: var(--color-blue-light);
+  --color-brand-background: var(--color-background);
+  --color-brand-surface: var(--color-surface);
+  --color-brand-text: var(--color-text);
+  --color-brand-secondary: var(--color-text-secondary);
+  --color-brand-success: var(--color-success);
+  --color-brand-warning: var(--color-warning);
+  --color-brand-error: var(--color-error);
+  --font-brand-heading: var(--font-heading);
+  --font-brand-body: var(--font-body);
+  --radius-brand-card: var(--radius-card);
+  --radius-brand-button: var(--radius-button);
+  --radius-brand-input: var(--radius-input);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
