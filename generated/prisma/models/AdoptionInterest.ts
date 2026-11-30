@@ -200,7 +200,7 @@ export type AdoptionInterestGroupByOutputType = {
   _max: AdoptionInterestMaxAggregateOutputType | null
 }
 
-type GetAdoptionInterestGroupByPayload<T extends AdoptionInterestGroupByArgs> = Prisma.PrismaPromise<
+export type GetAdoptionInterestGroupByPayload<T extends AdoptionInterestGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AdoptionInterestGroupByOutputType, T['by']> &
       {
@@ -1295,6 +1295,11 @@ export type AdoptionInterestFindManyArgs<ExtArgs extends runtime.Types.Extension
    * Skip the first `n` AdoptionInterests.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of AdoptionInterests.
+   */
   distinct?: Prisma.AdoptionInterestScalarFieldEnum | Prisma.AdoptionInterestScalarFieldEnum[]
 }
 
