@@ -4,6 +4,8 @@ import { useEffect, useState, useTransition } from "react";
 import Image from "next/image";
 import { sendMatch } from "@/app/interesses/actions";
 import { AdoPetSticker, type StickerKind } from "@/components/AdoPetSticker";
+import { BotaoPassar } from "@/components/BotaoPassar";
+import { BotaoCurtir } from "@/components/BotaoCurtir";
 
 type PetForMatch = {
   id: number;
@@ -31,23 +33,15 @@ function getAge(ageMonths: number) {
 
 function getAnimalSticker(species: string): StickerKind {
   const value = species.toLowerCase();
-<<<<<<< HEAD
-  if (value.includes("gato") || value.includes("cat")) return "🐱";
-  if (value.includes("coelho")) return "🐰";
-  if (value.includes("ave") || value.includes("pássaro")) return "🐦";
+  if (value.includes("gato") || value.includes("cat")) return "cat";
+  if (value.includes("coelho")) return "rabbit";
+  if (value.includes("ave") || value.includes("pássaro")) return "bird";
   if (
     value.includes("cachorro") ||
     value.includes("cão") ||
     value.includes("dog")
   ) {
-    return "🐶";
-=======
-  if (value.includes("gato") || value.includes("cat")) return "cat";
-  if (value.includes("coelho")) return "rabbit";
-  if (value.includes("ave") || value.includes("pássaro")) return "bird";
-  if (value.includes("cachorro") || value.includes("cão") || value.includes("dog")) {
     return "dog";
->>>>>>> 068d4a9f2107e79e69bae209d67c7cd0992cdc42
   }
   return "paw";
 }
@@ -110,7 +104,6 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
 
   return (
     <div className="space-y-10">
-
       {!started ? (
         <>
           <section
@@ -136,7 +129,9 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
               </p>
               <h1 className="max-w-xl text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
                 Todo pet merece{" "}
-                <span className="text-brand-primary">um lar cheio de amor.</span>
+                <span className="text-brand-primary">
+                  um lar cheio de amor.
+                </span>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-7 text-brand-secondary sm:text-lg">
                 Bem-vindo ao AdoPet. Conheça animais que estão procurando uma
@@ -160,15 +155,20 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
 
               <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-brand-secondary">
                 <span className="font-bold text-brand-text">
-                  {pets.length} {pets.length === 1 ? "pet disponível" : "pets disponíveis"}
+                  {pets.length}{" "}
+                  {pets.length === 1 ? "pet disponível" : "pets disponíveis"}
                 </span>
-                <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-brand-pink-soft sm:block" />
+                <span
+                  aria-hidden="true"
+                  className="hidden h-1 w-1 rounded-full bg-brand-pink-soft sm:block"
+                />
                 <span>Sem pressa: conheça um por vez</span>
               </div>
 
               {pets.length === 0 && (
                 <p className="mt-4 rounded-xl bg-white/75 px-4 py-3 text-sm text-brand-secondary">
-                  Não há novos pets disponíveis para você agora. Volte mais tarde para conhecer novos amigos.
+                  Não há novos pets disponíveis para você agora. Volte mais
+                  tarde para conhecer novos amigos.
                 </p>
               )}
             </div>
@@ -176,9 +176,11 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
             <div className="relative flex min-h-[380px] items-center justify-center overflow-hidden px-4 pb-8 pt-2 sm:min-h-[500px] sm:px-8 lg:min-h-[600px]">
               <div className="pointer-events-none absolute inset-6 rounded-full bg-white/45 blur-3xl" />
               <div className="relative flex h-[340px] w-full max-w-[500px] items-end justify-center sm:h-[460px]">
-                <span aria-hidden="true" className="absolute bottom-4 left-1/2 h-12 w-[95%] -translate-x-1/2 rounded-[50%] bg-brand-primary-light/70 blur-md" />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-4 left-1/2 h-12 w-[95%] -translate-x-1/2 rounded-[50%] bg-brand-primary-light/70 blur-md"
+                />
 
-                {/* Fachada ilustrada em SVG para manter o visual nítido em qualquer tamanho. */}
                 <svg
                   aria-label="Ilustração da fachada acolhedora do espaço de adoção AdoPet"
                   role="img"
@@ -191,17 +193,52 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
                   <path d="M29 145h332v24H29z" rx="8" fill="#EAB6C7" />
                   <path d="M67 191h86v88H67z" rx="8" fill="#DCEBF4" />
                   <path d="M237 191h86v88h-86z" rx="8" fill="#DCEBF4" />
-                  <path d="M109 191v88m-42-44h86m126-44v88m-42-44h86" stroke="#fff" strokeWidth="8" />
+                  <path
+                    d="M109 191v88m-42-44h86m126-44v88m-42-44h86"
+                    stroke="#fff"
+                    strokeWidth="8"
+                  />
                   <path d="M162 246a33 33 0 0 1 66 0v121h-66z" fill="#F7DDE5" />
                   <circle cx="214" cy="307" r="4" fill="#B96F89" />
                   <path d="M149 129h92v45h-92z" rx="12" fill="#FAF6F3" />
-                  <text x="195" y="148" textAnchor="middle" fill="#B96F89" fontSize="11" fontWeight="800" fontFamily="sans-serif">AdoPet</text>
-                  <text x="195" y="163" textAnchor="middle" fill="#806B74" fontSize="7" fontWeight="600" fontFamily="sans-serif">UM LAR, MUITO AMOR</text>
-                  <path d="M52 367h286" stroke="#648B70" strokeWidth="7" strokeLinecap="round" />
-                  <path d="M25 365c0-22 12-34 24-34s24 12 24 34m268 0c0-22 12-34 24-34s24 12 24 34" fill="#648B70" />
+                  <text
+                    x="195"
+                    y="148"
+                    textAnchor="middle"
+                    fill="#B96F89"
+                    fontSize="11"
+                    fontWeight="800"
+                    fontFamily="sans-serif"
+                  >
+                    AdoPet
+                  </text>
+                  <text
+                    x="195"
+                    y="163"
+                    textAnchor="middle"
+                    fill="#806B74"
+                    fontSize="7"
+                    fontWeight="600"
+                    fontFamily="sans-serif"
+                  >
+                    UM LAR, MUITO AMOR
+                  </text>
+                  <path
+                    d="M52 367h286"
+                    stroke="#648B70"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M25 365c0-22 12-34 24-34s24 12 24 34m268 0c0-22 12-34 24-34s24 12 24 34"
+                    fill="#648B70"
+                  />
                   <circle cx="49" cy="326" r="14" fill="#A9CDE2" />
                   <circle cx="341" cy="326" r="14" fill="#EAB6C7" />
-                  <path d="M81 321c-12-13-28 2-2 22 26-20 10-35 2-22Zm226 0c-12-13-28 2-2 22 26-20 10-35 2-22Z" fill="#B96F89" />
+                  <path
+                    d="M81 321c-12-13-28 2-2 22 26-20 10-35 2-22Zm226 0c-12-13-28 2-2 22 26-20 10-35 2-22Z"
+                    fill="#B96F89"
+                  />
                 </svg>
 
                 {previewPet ? (
@@ -220,18 +257,31 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
                         priority={previewIndex === 0}
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center bg-brand-blue-light text-6xl" aria-hidden="true">
-                        <AdoPetSticker kind={getAnimalSticker(previewPet.species)} className="h-12 w-12 text-brand-primary" />
+                      <div
+                        className="flex h-full items-center justify-center bg-brand-blue-light text-6xl"
+                        aria-hidden="true"
+                      >
+                        <AdoPetSticker
+                          kind={getAnimalSticker(previewPet.species)}
+                          className="h-12 w-12 text-brand-primary"
+                        />
                       </div>
                     )}
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-3 pt-10 text-white">
-                      <p className="truncate text-lg font-extrabold">{previewPet.name}</p>
-                      <p className="text-xs text-white/90">Esperando por uma família</p>
+                      <p className="truncate text-lg font-extrabold">
+                        {previewPet.name}
+                      </p>
+                      <p className="text-xs text-white/90">
+                        Esperando por uma família
+                      </p>
                     </div>
                   </article>
                 ) : (
                   <div className="absolute bottom-12 left-0 z-20 flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-brand-blue-light shadow-xl">
-                    <AdoPetSticker kind="paw" className="h-10 w-10 text-brand-primary" />
+                    <AdoPetSticker
+                      kind="paw"
+                      className="h-10 w-10 text-brand-primary"
+                    />
                   </div>
                 )}
 
@@ -239,17 +289,35 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
                   <AdoPetSticker kind="heart" className="h-7 w-7" />
                 </span>
                 <span className="absolute left-1/3 top-2 z-20 text-brand-primary">
-                  <AdoPetSticker kind="sparkle" className="h-6 w-6 text-brand-primary" />
+                  <AdoPetSticker
+                    kind="sparkle"
+                    className="h-6 w-6 text-brand-primary"
+                  />
                 </span>
               </div>
             </div>
           </section>
 
-          <section className="grid gap-4 sm:grid-cols-3" aria-label="Como funciona">
+          <section
+            className="grid gap-4 sm:grid-cols-3"
+            aria-label="Como funciona"
+          >
             {[
-              { icon: "dog", title: "Conheça", text: "Veja os pets disponíveis, um de cada vez." },
-              { icon: "heart", title: "Dê match", text: "Mostre interesse no animal que tocou seu coração." },
-              { icon: "home", title: "Transforme vidas", text: "Converse com quem cuida do pet sobre a adoção." },
+              {
+                icon: "dog",
+                title: "Conheça",
+                text: "Veja os pets disponíveis, um de cada vez.",
+              },
+              {
+                icon: "heart",
+                title: "Dê match",
+                text: "Mostre interesse no animal que tocou seu coração.",
+              },
+              {
+                icon: "home",
+                title: "Transforme vidas",
+                text: "Converse com quem cuida do pet sobre a adoção.",
+              },
             ].map((item) => (
               <article
                 key={item.title}
@@ -267,16 +335,24 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
                     />
                   </span>
                 ) : (
-                  <AdoPetSticker kind={item.icon as StickerKind} className="h-9 w-9 text-brand-primary transition-colors duration-200 group-hover:text-brand-primary-hover" />
+                  <AdoPetSticker
+                    kind={item.icon as StickerKind}
+                    className="h-9 w-9 text-brand-primary transition-colors duration-200 group-hover:text-brand-primary-hover"
+                  />
                 )}
                 <h2 className="mt-3 font-bold">{item.title}</h2>
-                <p className="mt-1 text-sm leading-6 text-brand-secondary">{item.text}</p>
+                <p className="mt-1 text-sm leading-6 text-brand-secondary">
+                  {item.text}
+                </p>
               </article>
             ))}
           </section>
         </>
       ) : currentPet ? (
-        <section key={currentPet.id} className="ado-card-enter mx-auto max-w-3xl">
+        <section
+          key={currentPet.id}
+          className="ado-card-enter mx-auto max-w-3xl"
+        >
           <div className="mb-4 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-primary">
               Seu próximo encontro
@@ -305,7 +381,10 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
               ) : (
                 <>
                   <span className="text-8xl" aria-hidden="true">
-                    <AdoPetSticker kind={getAnimalSticker(currentPet.species)} className="h-16 w-16 text-brand-primary" />
+                    <AdoPetSticker
+                      kind={getAnimalSticker(currentPet.species)}
+                      className="h-16 w-16 text-brand-primary"
+                    />
                   </span>
                   <p className="mt-4 rounded-full bg-white/80 px-4 py-2 text-xs font-medium text-brand-secondary">
                     Foto não cadastrada
@@ -365,7 +444,10 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
       ) : (
         <section className="mx-auto max-w-xl rounded-brand-card border border-brand-primary-light bg-brand-surface p-8 text-center shadow-sm">
           <div className="mb-3">
-            <AdoPetSticker kind="heart" className="mx-auto h-10 w-10 text-brand-primary" />
+            <AdoPetSticker
+              kind="heart"
+              className="mx-auto h-10 w-10 text-brand-primary"
+            />
           </div>
           <h2 className="text-2xl font-bold">
             Você viu todos os pets por enquanto
