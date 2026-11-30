@@ -44,6 +44,8 @@ export type PetMinAggregateOutputType = {
   species: string | null
   ageMonths: number | null
   description: string | null
+  gender: string | null
+  photoUrl: string | null
   available: boolean | null
   ownerId: number | null
   createdAt: Date | null
@@ -55,6 +57,8 @@ export type PetMaxAggregateOutputType = {
   species: string | null
   ageMonths: number | null
   description: string | null
+  gender: string | null
+  photoUrl: string | null
   available: boolean | null
   ownerId: number | null
   createdAt: Date | null
@@ -66,6 +70,8 @@ export type PetCountAggregateOutputType = {
   species: number
   ageMonths: number
   description: number
+  gender: number
+  photoUrl: number
   available: number
   ownerId: number
   createdAt: number
@@ -91,6 +97,8 @@ export type PetMinAggregateInputType = {
   species?: true
   ageMonths?: true
   description?: true
+  gender?: true
+  photoUrl?: true
   available?: true
   ownerId?: true
   createdAt?: true
@@ -102,6 +110,8 @@ export type PetMaxAggregateInputType = {
   species?: true
   ageMonths?: true
   description?: true
+  gender?: true
+  photoUrl?: true
   available?: true
   ownerId?: true
   createdAt?: true
@@ -113,6 +123,8 @@ export type PetCountAggregateInputType = {
   species?: true
   ageMonths?: true
   description?: true
+  gender?: true
+  photoUrl?: true
   available?: true
   ownerId?: true
   createdAt?: true
@@ -211,6 +223,8 @@ export type PetGroupByOutputType = {
   species: string
   ageMonths: number
   description: string
+  gender: string
+  photoUrl: string | null
   available: boolean
   ownerId: number
   createdAt: Date
@@ -245,6 +259,8 @@ export type PetWhereInput = {
   species?: Prisma.StringFilter<"Pet"> | string
   ageMonths?: Prisma.IntFilter<"Pet"> | number
   description?: Prisma.StringFilter<"Pet"> | string
+  gender?: Prisma.StringFilter<"Pet"> | string
+  photoUrl?: Prisma.StringNullableFilter<"Pet"> | string | null
   available?: Prisma.BoolFilter<"Pet"> | boolean
   ownerId?: Prisma.IntFilter<"Pet"> | number
   createdAt?: Prisma.DateTimeFilter<"Pet"> | Date | string
@@ -258,6 +274,8 @@ export type PetOrderByWithRelationInput = {
   species?: Prisma.SortOrder
   ageMonths?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   available?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -274,6 +292,8 @@ export type PetWhereUniqueInput = Prisma.AtLeast<{
   species?: Prisma.StringFilter<"Pet"> | string
   ageMonths?: Prisma.IntFilter<"Pet"> | number
   description?: Prisma.StringFilter<"Pet"> | string
+  gender?: Prisma.StringFilter<"Pet"> | string
+  photoUrl?: Prisma.StringNullableFilter<"Pet"> | string | null
   available?: Prisma.BoolFilter<"Pet"> | boolean
   ownerId?: Prisma.IntFilter<"Pet"> | number
   createdAt?: Prisma.DateTimeFilter<"Pet"> | Date | string
@@ -287,6 +307,8 @@ export type PetOrderByWithAggregationInput = {
   species?: Prisma.SortOrder
   ageMonths?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   available?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -306,6 +328,8 @@ export type PetScalarWhereWithAggregatesInput = {
   species?: Prisma.StringWithAggregatesFilter<"Pet"> | string
   ageMonths?: Prisma.IntWithAggregatesFilter<"Pet"> | number
   description?: Prisma.StringWithAggregatesFilter<"Pet"> | string
+  gender?: Prisma.StringWithAggregatesFilter<"Pet"> | string
+  photoUrl?: Prisma.StringNullableWithAggregatesFilter<"Pet"> | string | null
   available?: Prisma.BoolWithAggregatesFilter<"Pet"> | boolean
   ownerId?: Prisma.IntWithAggregatesFilter<"Pet"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Pet"> | Date | string
@@ -316,6 +340,8 @@ export type PetCreateInput = {
   species: string
   ageMonths: number
   description: string
+  gender?: string
+  photoUrl?: string | null
   available?: boolean
   createdAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutPetsInput
@@ -328,6 +354,8 @@ export type PetUncheckedCreateInput = {
   species: string
   ageMonths: number
   description: string
+  gender?: string
+  photoUrl?: string | null
   available?: boolean
   ownerId: number
   createdAt?: Date | string
@@ -339,6 +367,8 @@ export type PetUpdateInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutPetsNestedInput
@@ -351,6 +381,8 @@ export type PetUncheckedUpdateInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -363,6 +395,8 @@ export type PetCreateManyInput = {
   species: string
   ageMonths: number
   description: string
+  gender?: string
+  photoUrl?: string | null
   available?: boolean
   ownerId: number
   createdAt?: Date | string
@@ -373,6 +407,8 @@ export type PetUpdateManyMutationInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -383,6 +419,8 @@ export type PetUncheckedUpdateManyInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -404,6 +442,8 @@ export type PetCountOrderByAggregateInput = {
   species?: Prisma.SortOrder
   ageMonths?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  photoUrl?: Prisma.SortOrder
   available?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -421,6 +461,8 @@ export type PetMaxOrderByAggregateInput = {
   species?: Prisma.SortOrder
   ageMonths?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  photoUrl?: Prisma.SortOrder
   available?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -432,6 +474,8 @@ export type PetMinOrderByAggregateInput = {
   species?: Prisma.SortOrder
   ageMonths?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  gender?: Prisma.SortOrder
+  photoUrl?: Prisma.SortOrder
   available?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -490,6 +534,10 @@ export type PetUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.PetScalarWhereInput | Prisma.PetScalarWhereInput[]
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
@@ -513,6 +561,8 @@ export type PetCreateWithoutOwnerInput = {
   species: string
   ageMonths: number
   description: string
+  gender?: string
+  photoUrl?: string | null
   available?: boolean
   createdAt?: Date | string
   interests?: Prisma.AdoptionInterestCreateNestedManyWithoutPetInput
@@ -524,6 +574,8 @@ export type PetUncheckedCreateWithoutOwnerInput = {
   species: string
   ageMonths: number
   description: string
+  gender?: string
+  photoUrl?: string | null
   available?: boolean
   createdAt?: Date | string
   interests?: Prisma.AdoptionInterestUncheckedCreateNestedManyWithoutPetInput
@@ -563,6 +615,8 @@ export type PetScalarWhereInput = {
   species?: Prisma.StringFilter<"Pet"> | string
   ageMonths?: Prisma.IntFilter<"Pet"> | number
   description?: Prisma.StringFilter<"Pet"> | string
+  gender?: Prisma.StringFilter<"Pet"> | string
+  photoUrl?: Prisma.StringNullableFilter<"Pet"> | string | null
   available?: Prisma.BoolFilter<"Pet"> | boolean
   ownerId?: Prisma.IntFilter<"Pet"> | number
   createdAt?: Prisma.DateTimeFilter<"Pet"> | Date | string
@@ -573,6 +627,8 @@ export type PetCreateWithoutInterestsInput = {
   species: string
   ageMonths: number
   description: string
+  gender?: string
+  photoUrl?: string | null
   available?: boolean
   createdAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutPetsInput
@@ -584,6 +640,8 @@ export type PetUncheckedCreateWithoutInterestsInput = {
   species: string
   ageMonths: number
   description: string
+  gender?: string
+  photoUrl?: string | null
   available?: boolean
   ownerId: number
   createdAt?: Date | string
@@ -610,6 +668,8 @@ export type PetUpdateWithoutInterestsInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutPetsNestedInput
@@ -621,6 +681,8 @@ export type PetUncheckedUpdateWithoutInterestsInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -632,6 +694,8 @@ export type PetCreateManyOwnerInput = {
   species: string
   ageMonths: number
   description: string
+  gender?: string
+  photoUrl?: string | null
   available?: boolean
   createdAt?: Date | string
 }
@@ -641,6 +705,8 @@ export type PetUpdateWithoutOwnerInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   interests?: Prisma.AdoptionInterestUpdateManyWithoutPetNestedInput
@@ -652,6 +718,8 @@ export type PetUncheckedUpdateWithoutOwnerInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   interests?: Prisma.AdoptionInterestUncheckedUpdateManyWithoutPetNestedInput
@@ -663,6 +731,8 @@ export type PetUncheckedUpdateManyWithoutOwnerInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   ageMonths?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   available?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -704,6 +774,8 @@ export type PetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   species?: boolean
   ageMonths?: boolean
   description?: boolean
+  gender?: boolean
+  photoUrl?: boolean
   available?: boolean
   ownerId?: boolean
   createdAt?: boolean
@@ -718,6 +790,8 @@ export type PetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   species?: boolean
   ageMonths?: boolean
   description?: boolean
+  gender?: boolean
+  photoUrl?: boolean
   available?: boolean
   ownerId?: boolean
   createdAt?: boolean
@@ -730,6 +804,8 @@ export type PetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   species?: boolean
   ageMonths?: boolean
   description?: boolean
+  gender?: boolean
+  photoUrl?: boolean
   available?: boolean
   ownerId?: boolean
   createdAt?: boolean
@@ -742,12 +818,14 @@ export type PetSelectScalar = {
   species?: boolean
   ageMonths?: boolean
   description?: boolean
+  gender?: boolean
+  photoUrl?: boolean
   available?: boolean
   ownerId?: boolean
   createdAt?: boolean
 }
 
-export type PetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "species" | "ageMonths" | "description" | "available" | "ownerId" | "createdAt", ExtArgs["result"]["pet"]>
+export type PetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "species" | "ageMonths" | "description" | "gender" | "photoUrl" | "available" | "ownerId" | "createdAt", ExtArgs["result"]["pet"]>
 export type PetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   interests?: boolean | Prisma.Pet$interestsArgs<ExtArgs>
@@ -772,6 +850,8 @@ export type $PetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     species: string
     ageMonths: number
     description: string
+    gender: string
+    photoUrl: string | null
     available: boolean
     ownerId: number
     createdAt: Date
@@ -1205,6 +1285,8 @@ export interface PetFieldRefs {
   readonly species: Prisma.FieldRef<"Pet", 'String'>
   readonly ageMonths: Prisma.FieldRef<"Pet", 'Int'>
   readonly description: Prisma.FieldRef<"Pet", 'String'>
+  readonly gender: Prisma.FieldRef<"Pet", 'String'>
+  readonly photoUrl: Prisma.FieldRef<"Pet", 'String'>
   readonly available: Prisma.FieldRef<"Pet", 'Boolean'>
   readonly ownerId: Prisma.FieldRef<"Pet", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Pet", 'DateTime'>

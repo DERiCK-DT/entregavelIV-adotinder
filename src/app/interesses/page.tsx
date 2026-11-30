@@ -26,6 +26,8 @@ export default async function InteressesPage() {
       species: true,
       ageMonths: true,
       description: true,
+      gender: true,
+      photoUrl: true,
     },
     orderBy: { createdAt: "desc" },
   });

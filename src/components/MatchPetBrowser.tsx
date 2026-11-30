@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Image from "next/image";
 import { sendMatch } from "@/app/interesses/actions";
 import { BotaoPassar } from "@/components/BotaoPassar";
 import { BotaoCurtir } from "@/components/BotaoCurtir";
@@ -11,6 +12,8 @@ type PetForMatch = {
   species: string;
   ageMonths: number;
   description: string;
+  gender: string;
+  photoUrl: string | null;
 };
 
 function getAge(ageMonths: number) {
@@ -32,7 +35,10 @@ function getAnimalEmoji(species: string) {
   if (value.includes("gato") || value.includes("cat")) return "🐱";
   if (value.includes("coelho")) return "🐰";
   if (value.includes("ave") || value.includes("pássaro")) return "🐦";
-  return "🐶";
+  if (value.includes("cachorro") || value.includes("cão") || value.includes("dog")) {
+    return "🐶";
+  }
+  return "🐾";
 }
 
 export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
@@ -122,18 +128,30 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
         <section className="mx-auto max-w-3xl">
           <div className="overflow-hidden rounded-brand-card border border-brand-primary-light bg-brand-surface shadow-md md:grid md:grid-cols-2">
             <div
-              className="flex min-h-64 flex-col items-center justify-center p-8 text-center md:min-h-96"
+              className="relative flex min-h-64 flex-col items-center justify-center overflow-hidden p-8 text-center md:min-h-96"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, var(--color-pink-light), var(--color-blue-light))",
               }}
             >
-              <span className="text-8xl" aria-hidden="true">
-                {getAnimalEmoji(currentPet.species)}
-              </span>
-              <p className="mt-4 rounded-full bg-white/80 px-4 py-2 text-xs font-medium text-brand-secondary">
-                Foto não cadastrada
-              </p>
+              {currentPet.photoUrl ? (
+                <Image
+                  src={currentPet.photoUrl}
+                  alt={`Foto de ${currentPet.name}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              ) : (
+                <>
+                  <span className="text-8xl" aria-hidden="true">
+                    {getAnimalEmoji(currentPet.species)}
+                  </span>
+                  <p className="mt-4 rounded-full bg-white/80 px-4 py-2 text-xs font-medium text-brand-secondary">
+                    Foto não cadastrada
+                  </p>
+                </>
+              )}
             </div>
 
             <div className="flex flex-col justify-center p-6 sm:p-8">
@@ -144,6 +162,11 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
                 <span className="rounded-full bg-brand-blue-light px-3 py-1 text-sm font-semibold text-brand-text">
                   {getAge(currentPet.ageMonths)}
                 </span>
+                {currentPet.gender !== "NOT_INFORMED" && (
+                  <span className="rounded-full bg-brand-blue-light px-3 py-1 text-sm font-semibold text-brand-text">
+                    {currentPet.gender === "MALE" ? "Macho" : "Fêmea"}
+                  </span>
+                )}
               </div>
 
               <h2 className="mt-4 text-3xl font-extrabold">

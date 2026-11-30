@@ -26,6 +26,8 @@ model Pet {
   species     String
   ageMonths   Int
   description String
+  gender      String             @default("NOT_INFORMED")
+  photoUrl    String?
   available   Boolean            @default(true)
   ownerId     Int
   owner       User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)

@@ -681,6 +681,8 @@ export const PetScalarFieldEnum = {
   species: 'species',
   ageMonths: 'ageMonths',
   description: 'description',
+  gender: 'gender',
+  photoUrl: 'photoUrl',
   available: 'available',
   ownerId: 'ownerId',
   createdAt: 'createdAt'
@@ -706,6 +708,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
