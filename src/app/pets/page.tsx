@@ -40,7 +40,7 @@ export default async function PetsPage() {
       <div className="min-h-screen bg-brand-background text-brand-text">
         <Navbar username={user?.username ?? "usuário"} />
 
-        <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
           <MatchPetBrowser pets={pets} />
         </main>
       </div>

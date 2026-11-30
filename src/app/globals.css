@@ -90,3 +90,44 @@ select,
 textarea {
   font: inherit;
 }
+
+@keyframes ado-pet-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes ado-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ado-pet-float {
+  animation: ado-pet-float 5s ease-in-out infinite;
+}
+
+.ado-pet-float-delayed {
+  animation: ado-pet-float 5.8s ease-in-out -2s infinite;
+}
+
+.ado-card-enter {
+  animation: ado-card-enter 320ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ado-pet-float,
+  .ado-pet-float-delayed,
+  .ado-card-enter {
+    animation: none;
+  }
+}
