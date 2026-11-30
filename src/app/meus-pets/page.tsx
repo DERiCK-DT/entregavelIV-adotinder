@@ -7,6 +7,8 @@ import { PetRegistrationForm } from "@/components/PetRegistrationForm";
 import { AdoPetSticker } from "@/components/AdoPetSticker";
 import { getMyPets } from "./pet-crud";
 
+export const instant = false;
+
 export default async function MeusPetsPage() {
   const session = await getSession();
   const user = session?.user as
@@ -72,7 +74,10 @@ export default async function MeusPetsPage() {
                         className="flex h-full items-center justify-center text-6xl"
                         aria-label="Foto não cadastrada"
                       >
-                        <AdoPetSticker kind="paw" className="h-12 w-12 text-brand-secondary" />
+                        <AdoPetSticker
+                          kind="paw"
+                          className="h-12 w-12 text-brand-secondary"
+                        />
                       </div>
                     )}
                   </div>
@@ -82,7 +87,8 @@ export default async function MeusPetsPage() {
                       <div>
                         <h2 className="text-xl font-bold">{pet.name}</h2>
                         <p className="text-sm text-brand-secondary">
-                          {pet.species} · {pet.ageMonths} {pet.ageMonths === 1 ? "mês" : "meses"}
+                          {pet.species} · {pet.ageMonths}{" "}
+                          {pet.ageMonths === 1 ? "mês" : "meses"}
                         </p>
                       </div>
                       <span
@@ -93,7 +99,8 @@ export default async function MeusPetsPage() {
                     </div>
 
                     <p className="text-sm text-brand-secondary">
-                      Sexo: {pet.gender === "MALE"
+                      Sexo:{" "}
+                      {pet.gender === "MALE"
                         ? "Macho"
                         : pet.gender === "FEMALE"
                           ? "Fêmea"
