@@ -23,6 +23,12 @@ export async function getMyPets() {
 
   return prisma.pet.findMany({
     where: { ownerId: user.userId },
+    include: {
+      interests: {
+        where: { status: "PENDING" },
+        select: { id: true },
+      },
+    },
     orderBy: { createdAt: "desc" },
   });
 }

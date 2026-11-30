@@ -28,6 +28,8 @@ export default async function PetsPage() {
             species: true,
             ageMonths: true,
             description: true,
+            gender: true,
+            photoUrl: true,
           },
           orderBy: { createdAt: "desc" },
         })
