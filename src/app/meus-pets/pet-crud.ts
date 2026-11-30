@@ -26,7 +26,9 @@ async function getLoggedUser(): Promise<SessionUser | null> {
   return session.user as SessionUser;
 }
 
-async function processPhotoFile(file: File | null): Promise<{ url?: string; error?: string }> {
+async function processPhotoFile(
+  file: File | null,
+): Promise<{ url?: string; error?: string }> {
   if (!file || file.size === 0) {
     return {};
   }
@@ -71,11 +73,14 @@ export async function getPetById(id: number) {
 
 export async function editPet(
   _prevState: ActionState,
-  formData: FormData
+  formData: FormData,
 ): Promise<ActionState> {
   const user = await getLoggedUser();
   if (!user) {
-    return { success: false, message: "Você precisa estar logado para editar um pet." };
+    return {
+      success: false,
+      message: "Você precisa estar logado para editar um pet.",
+    };
   }
 
   const id = Number(formData.get("id"));
@@ -93,7 +98,10 @@ export async function editPet(
   }
 
   if (name.length < 2 || name.length > 60) {
-    return { success: false, message: "O nome deve ter entre 2 e 60 caracteres." };
+    return {
+      success: false,
+      message: "O nome deve ter entre 2 e 60 caracteres.",
+    };
   }
 
   if (!species) {
@@ -105,7 +113,10 @@ export async function editPet(
   }
 
   if (description.length < 5 || description.length > 1000) {
-    return { success: false, message: "A descrição deve ter entre 5 e 1000 caracteres." };
+    return {
+      success: false,
+      message: "A descrição deve ter entre 5 e 1000 caracteres.",
+    };
   }
 
   const allowedGenders = ["NOT_INFORMED", "MALE", "FEMALE"];
@@ -119,7 +130,10 @@ export async function editPet(
   });
 
   if (!petExistente) {
-    return { success: false, message: "Pet não encontrado ou sem permissão de edição." };
+    return {
+      success: false,
+      message: "Pet não encontrado ou sem permissão de edição.",
+    };
   }
 
   const photoResult = await processPhotoFile(photoFile);
@@ -148,7 +162,10 @@ export async function editPet(
 export async function deletePet(id: number): Promise<ActionState> {
   const user = await getLoggedUser();
   if (!user) {
-    return { success: false, message: "Você precisa estar logado para excluir um pet." };
+    return {
+      success: false,
+      message: "Você precisa estar logado para excluir um pet.",
+    };
   }
 
   const petExistente = await prisma.pet.findFirst({
@@ -156,7 +173,10 @@ export async function deletePet(id: number): Promise<ActionState> {
   });
 
   if (!petExistente) {
-    return { success: false, message: "Pet não encontrado ou sem permissão para excluir." };
+    return {
+      success: false,
+      message: "Pet não encontrado ou sem permissão para excluir.",
+    };
   }
 
   await prisma.pet.delete({

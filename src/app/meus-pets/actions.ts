@@ -38,7 +38,10 @@ export async function createPet(
   const photo = formData.get("photo");
 
   if (name.length < 2 || name.length > 60) {
-    return { success: false, message: "O nome deve ter entre 2 e 60 caracteres." };
+    return {
+      success: false,
+      message: "O nome deve ter entre 2 e 60 caracteres.",
+    };
   }
 
   if (!species || species.length > 40) {
@@ -46,7 +49,10 @@ export async function createPet(
   }
 
   if (description.length < 5 || description.length > 1000) {
-    return { success: false, message: "A descrição deve ter entre 5 e 1000 caracteres." };
+    return {
+      success: false,
+      message: "A descrição deve ter entre 5 e 1000 caracteres.",
+    };
   }
 
   if (!Number.isInteger(ageValue) || ageValue < 0 || ageValue > 600) {
@@ -115,7 +121,8 @@ export async function createPet(
     await unlink(diskPath).catch(() => undefined);
     return {
       success: false,
-      message: "A foto foi recebida, mas não foi possível salvar os dados do pet. Confira o terminal do servidor.",
+      message:
+        "A foto foi recebida, mas não foi possível salvar os dados do pet. Confira o terminal do servidor.",
     };
   }
 
