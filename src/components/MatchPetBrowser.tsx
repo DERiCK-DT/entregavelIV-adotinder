@@ -35,7 +35,11 @@ function getAnimalEmoji(species: string) {
   if (value.includes("gato") || value.includes("cat")) return "🐱";
   if (value.includes("coelho")) return "🐰";
   if (value.includes("ave") || value.includes("pássaro")) return "🐦";
-  if (value.includes("cachorro") || value.includes("cão") || value.includes("dog")) {
+  if (
+    value.includes("cachorro") ||
+    value.includes("cão") ||
+    value.includes("dog")
+  ) {
     return "🐶";
   }
   return "🐾";
@@ -187,22 +191,14 @@ export function MatchPetBrowser({ pets }: { pets: PetForMatch[] }) {
               </p>
 
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={passPet}
-                  disabled={isPending}
-                  className="rounded-brand-button border border-brand-primary-light px-4 py-3 font-bold text-brand-secondary transition hover:bg-brand-background disabled:opacity-50"
-                >
-                  Passar
-                </button>
-                <button
-                  type="button"
-                  onClick={matchPet}
-                  disabled={isPending}
-                  className="rounded-brand-button bg-brand-primary px-4 py-3 font-bold text-white transition hover:bg-brand-primary-hover disabled:opacity-50"
-                >
-                  {isPending ? "Enviando..." : "Dar Match"}
-                </button>
+                <BotaoPassar aoClicar={passPet} desabilitado={isPending} />
+                <BotaoCurtir
+                  aoClicar={matchPet}
+                  desabilitado={isPending}
+                  carregando={isPending}
+                  texto="Dar Match"
+                  textoCarregando="Enviando..."
+                />
               </div>
               <p className="mt-4 text-center text-xs text-brand-secondary">
                 Pet {pets.length - remainingPets.length + 1} de {pets.length}

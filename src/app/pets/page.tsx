@@ -1,5 +1,3 @@
-// Feed principal estilo Tinder
-
 import { AuthChecker } from "../auth-checker";
 import { getSession } from "../auth";
 import { Navbar } from "@/components/Navbar";
@@ -28,6 +26,8 @@ export default async function PetsPage() {
             species: true,
             ageMonths: true,
             description: true,
+            gender: true,
+            photoUrl: true,
           },
           orderBy: { createdAt: "desc" },
         })
