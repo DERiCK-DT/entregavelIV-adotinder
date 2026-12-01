@@ -9,9 +9,13 @@ interface EditarPetPageProps {
   params: Promise<{ id: string }>;
 }
 
+export const instant = false;
+
 export default async function EditarPetPage({ params }: EditarPetPageProps) {
   const session = await getSession();
-  const user = session?.user as { userId: number; username: string } | undefined;
+  const user = session?.user as
+    | { userId: number; username: string }
+    | undefined;
 
   if (!user?.userId) {
     redirect("/login");
@@ -42,9 +46,13 @@ export default async function EditarPetPage({ params }: EditarPetPageProps) {
           >
             ← Voltar para Meus Pets
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-brand-text">Editar Pet</h1>
+          <h1 className="mt-2 text-2xl font-bold text-brand-text">
+            Editar Pet
+          </h1>
           <p className="mt-1 text-sm text-brand-secondary">
-            Atualize as informações de <strong className="text-brand-text">{pet.name}</strong> ou remova o cadastro.
+            Atualize as informações de{" "}
+            <strong className="text-brand-text">{pet.name}</strong> ou remova o
+            cadastro.
           </p>
         </div>
 
