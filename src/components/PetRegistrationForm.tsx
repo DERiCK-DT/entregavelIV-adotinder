@@ -54,7 +54,9 @@ export function PetRegistrationForm() {
               defaultValue=""
               className="w-full rounded-brand-input border border-brand-pink-soft bg-brand-background px-3 py-2 font-normal outline-none focus:border-brand-primary"
             >
-              <option value="" disabled>Selecione</option>
+              <option value="" disabled>
+                Selecione
+              </option>
               <option value="Cachorro">Cachorro</option>
               <option value="Gato">Gato</option>
               <option value="Outro">Outro</option>
@@ -119,14 +121,9 @@ export function PetRegistrationForm() {
             <span>Foto principal</span>
             <input
               name="photo"
-              type="file"
               required
-              accept="image/jpeg,image/png,image/webp"
               className="block w-full rounded-brand-input border border-brand-pink-soft bg-brand-background p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-primary-light file:px-3 file:py-2 file:font-semibold file:text-brand-text"
             />
-            <span className="block text-xs font-normal text-brand-secondary">
-              JPG, PNG ou WebP, até 900 KB.
-            </span>
           </label>
 
           {state.message && (
